@@ -51,7 +51,7 @@ def sharpe_ratio(returns: list[float], risk_free: float = 0.0) -> float:
     excess = [r - risk_free / TRADING_DAYS for r in returns]
     mean = sum(excess) / len(excess)
     var = sum((r - mean) ** 2 for r in excess) / (len(excess) - 1)
-    return mean / math.sqrt(var) * math.sqrt(TRADING_DAYS) if var > 0 else 0.0
+    return mean / math.sqrt(var) * math.sqrt(TRADING_DAYS) if var > 1e-24 else 0.0
 
 
 def sortino_ratio(returns: list[float]) -> float:
